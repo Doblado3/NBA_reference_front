@@ -4,7 +4,7 @@ import { Team } from '../domain/team'
 @Service()
 export class TeamsCatalog {
 
-    getAll(): Team[] {
+    getAll(): readonly Team[] {
         const team: Team = {
             id: 1,
             fullName: "Test team",

@@ -11,5 +11,7 @@ export class TeamCard {
 
   private teamsCatalog = inject(TeamsCatalog)
 
-  readonly teamFullName = this.teamsCatalog.getAll()[0].fullName
+  teams = this.teamsCatalog.getAll()
+  teamFullName = this.teams[0].fullName
+  
 }
