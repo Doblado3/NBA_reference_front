@@ -5,13 +5,9 @@ import { Team } from '../domain/team'
 export class TeamsCatalog {
 
     getAll(): readonly Team[] {
-        const team: Team = {
-            id: 1,
-            fullName: "Test team",
-            abbreviation: "tT",
-            conference: "East",
-        }
 
-        return [team]
+        return [
+            {id: 1, fullName: "Test team", abbreviation: "tT", conference: "East"}
+        ];
     }
 }
