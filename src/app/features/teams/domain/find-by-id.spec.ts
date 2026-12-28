@@ -33,6 +33,7 @@ describe('findById', () => {
     const teams: Team[] = [mockTeam1, mockTeam2]
     const mockedArray: MockInterface[] = [mockObject]
     const teams2: Entity[] = [mockTeam1, mockTeam2, mockObject]
+    const readOnlyTeams: readonly Team[] = [mockTeam1, mockTeam2]
 
     it('finds an existing team', () => {
         const existing: Team | undefined = findById(teams, 888)
@@ -52,5 +53,10 @@ describe('findById', () => {
     it('find by id generics behaviour', () => {
         const existing: Entity | undefined = findById(teams2, 111)
         expect(existing).toEqual(mockObject);
+    });
+
+    it('finds an existing team in a readonly array', () => {
+        const existing: Team | undefined = findById(readOnlyTeams, 888)
+        expect(existing).toEqual(mockTeam2);
     });
 });
