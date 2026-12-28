@@ -1,0 +1,11 @@
+<section>
+    <span data-testid="selected-team-id">
+        Selected team ID: {{ selectedTeamId() ?? 'Please select a team'}}
+    </span>
+    @for(t of teams; track t.id) {
+        <app-team-card
+            [team]="t"
+            (selected)="onTeamSelected($event)"
+        />
+    }
+</section>

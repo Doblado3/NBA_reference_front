@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TeamCard } from './team-card';
-import { TeamsCatalog } from '../../application/teams-catalog';
 import { Team } from '../../domain/team';
 
 describe('TeamCard', () => {
@@ -16,23 +15,30 @@ describe('TeamCard', () => {
       conference: "East",
   }
 
-  const fake: Pick<TeamsCatalog, 'getAll'> = {
-    getAll: () => [mockTeam]
-  }
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TeamCard],
-      providers: [{ provide: TeamsCatalog, useValue: fake },]
     }).compileComponents();
 
     fixture = TestBed.createComponent(TeamCard);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('team', mockTeam)
     await fixture.whenStable();
   });
 
-  it('renders fake team fullName property', () => {
+  it('renders team fullName property', () => {
     const text = fixture.nativeElement.textContent ?? '';
     expect(text).toContain(REAL_TEAM_NAME);
+  });
+
+  it('emits the team id when the button is clicked', () => {
+    const emittedIds: number[] = []
+    fixture.componentInstance.selected.subscribe((id: number) => emittedIds.push(id));
+
+    const button: HTMLButtonElement | undefined = fixture.nativeElement.querySelector('button');
+    expect(button).not.toBeNull();
+    button!.click();
+
+    expect(emittedIds).toEqual([mockTeam.id]);
   });
 });

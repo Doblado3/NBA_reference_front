@@ -1,1 +1,3 @@
-<h1>Your Team is: {{ teamFullName }}</h1>
+<button type="button" (click)="selected.emit(team().id)">
+    {{ team().fullName }}
+</button>

@@ -1,17 +1,15 @@
-import { Component, inject } from '@angular/core';
-import { TeamsCatalog } from '../../application/teams-catalog';
-
+import { Component, input, output } from '@angular/core';
+import { Team } from '../../domain/team';
 @Component({
   imports: [],
   selector: 'app-team-card',
   styleUrl: './team-card.css',
   templateUrl: './team-card.html',
 })
+
 export class TeamCard {
 
-  private teamsCatalog = inject(TeamsCatalog)
-
-  teams = this.teamsCatalog.getAll()
-  teamFullName = this.teams[0].fullName
+  team = input.required<Team>();
+  selected = output<number>();
   
 }
